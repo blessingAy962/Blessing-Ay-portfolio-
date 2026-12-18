@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Syne', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'Space Grotesk', monospace;
+    --font-serif: 'Instrument Serif', serif;
+    --mustard: #E5A910;
+    --mustard-dark: #C99106;
+    --mustard-light: #F8D166;
+    --mustard-canvas: #E5A910;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #B47309;
+    color: #000000;
+  }
+}
+
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-editorial-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'Space Grotesk', monospace;
+}
+
+/* Mustard canvas subtle grid & grain overlay */
+.bg-mustard-grain {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.bg-mustard-lines {
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 3.5rem 3.5rem;
+}
+
+/* Subtle editorial marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: 200%;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
